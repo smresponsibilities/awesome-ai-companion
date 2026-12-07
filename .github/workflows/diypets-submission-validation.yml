@@ -32,7 +32,7 @@ jobs:
           import re, sys, collections
           def errors(path, rc):
               text = re.sub(r'\x1b\[[0-9;]*m', '', open(path).read())
-              rows = collections.Counter(re.findall(r'^[ \t]*[✖⚠]\s+\d+:\d+\s+(.*?)\s+(remark-lint:\S+)\s*, text, re.M))
+              rows = collections.Counter(m.groups() for line in text.splitlines() if (m := re.fullmatch(r'\s*[✖⚠]\s+\d+:\d+\s+(.*?)\s+(remark-lint:\S+)\s*', line)))
               if int(rc) and not rows:
                   raise SystemExit('Linter execution failed without parseable diagnostics')
               return rows
